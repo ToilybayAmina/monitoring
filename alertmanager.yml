@@ -1,0 +1,15 @@
+route:
+  receiver: 'telegram-alerts'
+  group_by: ['alertname']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 1h
+
+receivers:
+  - name: 'telegram-alerts'
+    telegram_configs:
+      - bot_token: '8657899623:AAF0mChPN9gHHoASwdSA8MF_HHvonMNuBsI'
+        chat_id: 1101343034
+        message: |
+          ⚠️ {{ .CommonAnnotations.summary }}
+          {{ .CommonAnnotations.description }}
